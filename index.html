@@ -1,0 +1,2978 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGR Web Solutions – Professional Websites for Businesses in Kashmir</title>
+  <meta name="description" content="SGR Web Solutions is a Srinagar-based web development team helping tour operators, hotels, restaurants, and local businesses in Kashmir establish a professional online presence." />
+  <meta name="keywords" content="web development Kashmir, website design Srinagar, hotel website Kashmir, travel agency website, SGR Web Solutions" />
+  <meta property="og:title" content="SGR Web Solutions – Professional Websites for Kashmir Businesses" />
+  <meta property="og:description" content="Modern, affordable websites for hotels, tour operators, and local businesses in Kashmir." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — THEME TOKENS
+    ============================================================ */
+    :root {
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      /* Brand palette */
+      --cyan: #00B4D8;
+      --violet: #6366F1;
+      --cyan-light: #48CAE4;
+      --violet-light: #818CF8;
+
+      /* Gradients */
+      --grad-primary: linear-gradient(135deg, #00B4D8 0%, #6366F1 100%);
+      --grad-glow: radial-gradient(ellipse at 50% 0%, rgba(0,180,216,0.12) 0%, transparent 70%);
+
+      /* Transition */
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur: 0.4s;
+    }
+
+    /* Dark theme (Premium Obsidian Midnight) */
+    [data-theme="dark"] {
+      --bg: #030712;
+      --bg-2: #090F21;
+      --bg-3: #111A35;
+      --surface: rgba(17, 26, 53, 0.4);
+      --surface-hover: rgba(17, 26, 53, 0.75);
+      --border: rgba(255, 255, 255, 0.05);
+      --border-hover: rgba(0, 180, 216, 0.3);
+      --text-primary: #F9FAFB;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --nav-bg: rgba(3, 7, 18, 0.8);
+      --card-bg: rgba(9, 15, 33, 0.75);
+      --input-bg: rgba(17, 26, 53, 0.4);
+      --shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Light theme (Sophisticated Platinum Warm) */
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --bg-2: #F1F5F9;
+      --bg-3: #E2E8F0;
+      --surface: rgba(255,255,255,0.7);
+      --surface-hover: rgba(255,255,255,0.95);
+      --border: rgba(15, 23, 42, 0.06);
+      --border-hover: rgba(99, 102, 241, 0.25);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --card-bg: rgba(255,255,255,0.85);
+      --input-bg: rgba(255,255,255,0.8);
+      --shadow: 0 10px 40px rgba(15, 23, 42, 0.05);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; display: block; }
+
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 120px 0; }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 20px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--grad-primary);
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .grad-text {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+      border: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 180, 216, 0.15);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 180, 216, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hover);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+      border-color: var(--cyan);
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      transition: all var(--dur) var(--ease);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+      border-bottom-color: var(--border-hover);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    /* Reusable SVG Logo Styling */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-svg-mark {
+      width: 44px;
+      height: 44px;
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .nav-logo:hover .logo-svg-mark {
+      transform: rotate(12deg) scale(1.05);
+    }
+
+    .logo-glow {
+      filter: drop-shadow(0 0 6px rgba(0, 180, 216, 0.4));
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .nav-logo-text .logo-title {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text .logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+      transition: color var(--dur) var(--ease);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grad-primary);
+      transform: scaleX(0);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--dur) var(--ease);
+      font-size: 1rem;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--surface-hover);
+    }
+
+    /* Mobile hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all var(--dur) var(--ease);
+    }
+
+    .hamburger span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text-secondary);
+      border-radius: 1px;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      z-index: 999;
+      transform: translateY(-12px);
+      opacity: 0;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .mobile-nav.open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .mobile-nav a {
+      display: block;
+      padding: 14px 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--cyan); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    /* Kashmir mountain silhouette */
+    .hero-mountains {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      pointer-events: none;
+      opacity: 0.05;
+    }
+
+    [data-theme="light"] .hero-mountains { opacity: 0.03; }
+
+    /* Ambient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,180,216,0.12) 0%, transparent 70%);
+      top: -120px;
+      right: -100px;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%);
+      bottom: 100px;
+      left: -80px;
+    }
+
+    /* Grid bg */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 80%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--cyan);
+      margin-bottom: 32px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 5.8vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 64px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-stat-divider {
+      width: 1px;
+      height: 36px;
+      background: var(--border);
+      align-self: center;
+    }
+
+    /* Floating card */
+    .hero-float-card {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-hover);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      z-index: 2;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) translateY(0); }
+      50% { transform: translateY(-50%) translateY(-12px); }
+    }
+
+    .float-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .float-card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .float-card-info p { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); }
+    .float-card-info span { font-size: 0.75rem; color: var(--text-muted); }
+
+    .float-card-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--bg-3);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .float-card-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--grad-primary);
+      animation: barGrow 3s ease-out infinite alternate;
+    }
+
+    @keyframes barGrow {
+      from { width: 30%; }
+      to { width: 92%; }
+    }
+
+    .float-card-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .float-card-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .float-metric {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .float-metric-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+    }
+
+    .float-metric-key {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    .about { background: var(--bg-2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    /* Elegant layered device mockups replacing childish icons */
+    .about-visual {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-visual-canvas {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Sleek Desktop Mockup */
+    .mock-desktop {
+      position: absolute;
+      top: 5%;
+      left: 0;
+      width: 82%;
+      height: 300px;
+      background: var(--card-bg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-hover);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 1;
+    }
+
+    .mock-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mock-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.4;
+    }
+
+    .mock-address-bar {
+      flex: 1;
+      height: 16px;
+      background: var(--surface);
+      border-radius: 4px;
+      opacity: 0.5;
+      margin-left: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mock-content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      padding: 8px 4px 4px;
+    }
+
+    .mock-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .mock-title-line {
+      height: 14px;
+      width: 85%;
+      background: var(--grad-primary);
+      border-radius: 4px;
+    }
+
+    .mock-text-line {
+      height: 6px;
+      width: 100%;
+      background: var(--text-muted);
+      border-radius: 3px;
+      opacity: 0.25;
+    }
+
+    .mock-btn-line {
+      height: 22px;
+      width: 90px;
+      background: var(--cyan);
+      border-radius: 4px;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    .mock-right {
+      border: 1px dashed var(--border-hover);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: rgba(0, 180, 216, 0.02);
+      position: relative;
+    }
+
+    /* Mountain & Lake Minimal Vector Art inside mockup */
+    .mock-scenery {
+      width: 75%;
+      height: auto;
+      opacity: 0.35;
+      color: var(--text-primary);
+    }
+
+    /* Dynamic Mobile Overlapping Mockup */
+    .mock-phone {
+      position: absolute;
+      bottom: 5%;
+      right: 0;
+      width: 150px;
+      height: 260px;
+      background: var(--bg);
+      border: 3px solid var(--bg-3);
+      border-radius: 20px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.45);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 2;
+      transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+
+    .mock-phone:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: var(--border-hover);
+    }
+
+    .phone-notch {
+      width: 44px;
+      height: 8px;
+      background: var(--bg-3);
+      border-radius: 100px;
+      margin: 0 auto 4px auto;
+    }
+
+    .phone-hero {
+      height: 64px;
+      background: var(--grad-primary);
+      border-radius: 8px;
+      opacity: 0.85;
+    }
+
+    .phone-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .phone-card {
+      height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .about-floating-pill {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--grad-primary);
+      border-radius: 100px;
+      padding: 10px 22px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 30px rgba(0,180,216,0.3);
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .about-value {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all var(--dur) var(--ease);
+    }
+
+    .about-value:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+    }
+
+    .about-value-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--grad-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .about-value-text p { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+    .about-value-text span { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; display: inline-block; }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 72px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s var(--ease);
+      backdrop-filter: blur(16px);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--grad-primary);
+      transform: scaleX(0);
+      transition: transform var(--dur) var(--ease);
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      transition: all var(--dur) var(--ease);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--grad-primary);
+      border-color: transparent;
+      transform: scale(1.05);
+      color: #fff;
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Featured service card */
+    .service-card.featured {
+      background: var(--grad-primary);
+      border-color: transparent;
+    }
+
+    .service-card.featured .service-icon {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .service-card.featured .service-title,
+    .service-card.featured .service-desc { color: #fff; }
+    .service-card.featured .service-desc { opacity: 0.9; }
+
+    .service-card.featured .tag {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    .why { background: var(--bg-2); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 72px;
+    }
+
+    .why-card {
+      padding: 36px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: all 0.4s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--grad-primary);
+      transform: scaleX(0);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .why-card:hover::after { transform: scaleX(1); }
+
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 900;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+
+    .why-icon { font-size: 2rem; margin-bottom: 16px; }
+
+    .why-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .why-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* ============================================================
+       PORTFOLIO SECTION
+    ============================================================ */
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .portfolio-header .section-subtitle { margin: 0 auto; }
+
+    .coming-soon-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 100px;
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--violet-light);
+      margin-bottom: 24px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      transition: all 0.4s var(--ease);
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .portfolio-preview {
+      height: 230px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Travel agency preview */
+    .preview-travel {
+      background: linear-gradient(160deg, #0A2E44 0%, #154F65 50%, #0A2E44 100%);
+    }
+
+    /* Hotel preview */
+    .preview-hotel {
+      background: linear-gradient(160deg, #1C1045 0%, #392275 50%, #1C1045 100%);
+    }
+
+    /* Business preview */
+    .preview-business {
+      background: linear-gradient(160deg, #05162E 0%, #0C4385 50%, #05162E 100%);
+    }
+
+    .preview-ui {
+      position: absolute;
+      inset: 16px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px;
+    }
+
+    .preview-topbar {
+      height: 8px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .preview-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .preview-line {
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.08);
+      margin-bottom: 8px;
+    }
+
+    .preview-hero-block {
+      height: 72px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-btn-mock {
+      height: 8px;
+      width: 44px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(0,180,216,0.6), rgba(99,102,241,0.6));
+    }
+
+    .preview-cards-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .preview-mini-card {
+      flex: 1;
+      height: 32px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+    }
+
+    .preview-emoji {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.2rem;
+      opacity: 0.2;
+    }
+
+    .portfolio-label {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(99,102,241,0.2);
+      color: var(--violet-light);
+      border: 1px solid rgba(99,102,241,0.3);
+      backdrop-filter: blur(8px);
+    }
+
+    .portfolio-info {
+      padding: 28px;
+    }
+
+    .portfolio-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .portfolio-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .portfolio-tech {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       PROCESS SECTION
+    ============================================================ */
+    .process { background: var(--bg-2); }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .process-header .section-subtitle { margin: 0 auto; }
+
+    .process-timeline {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .process-timeline::before {
+      content: '';
+      position: absolute;
+      top: 45px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: var(--border-hover);
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .process-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 16px;
+    }
+
+    .process-step-num {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hover);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.6rem;
+      position: relative;
+      transition: all var(--dur) var(--ease);
+    }
+
+    .process-step:hover .process-step-num {
+      background: var(--grad-primary);
+      border-color: transparent;
+      transform: scale(1.05);
+      box-shadow: 0 8px 30px rgba(0,180,216,0.3);
+      color: #fff;
+    }
+
+    .process-step-icon { font-size: 1.6rem; }
+
+    .process-step-label {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad-primary);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .process-step-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .process-step-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       FAQ SECTION
+    ============================================================ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color var(--dur) var(--ease);
+    }
+
+    .faq-item.open { border-color: var(--border-hover); }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color var(--dur) var(--ease);
+      user-select: none;
+    }
+
+    .faq-item.open .faq-question { color: var(--cyan); }
+
+    .faq-toggle {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: all var(--dur) var(--ease);
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-toggle {
+      background: var(--grad-primary);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease);
+    }
+
+    .faq-item.open .faq-answer { max-height: 320px; }
+
+    .faq-answer-inner {
+      padding: 0 24px 20px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .faq-cta-card {
+      background: var(--grad-primary);
+      border-radius: 20px;
+      padding: 44px 40px;
+      position: sticky;
+      top: 100px;
+      color: #fff;
+    }
+
+    .faq-cta-card h3 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .faq-cta-card p {
+      font-size: 0.92rem;
+      opacity: 0.85;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--violet);
+      font-weight: 700;
+      padding: 15px 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all var(--dur) var(--ease);
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    .contact { background: var(--bg-2); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-method:last-of-type { border-bottom: none; }
+
+    .contact-method-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .contact-method-text p {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .contact-method-text a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .contact-method-text a:hover { color: var(--cyan); }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      transition: all var(--dur) var(--ease);
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      background: var(--grad-primary);
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Contact form */
+    .contact-form-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    .form-input,
+    .form-textarea,
+    .form-select {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: all var(--dur) var(--ease);
+      width: 100%;
+      outline: none;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: var(--text-muted); }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--cyan);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 3px rgba(0,180,216,0.1);
+    }
+
+    .form-textarea { resize: vertical; min-height: 140px; }
+
+    .form-select option { background: var(--bg-2); }
+
+    .form-success {
+      display: none;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(0,180,216,0.08);
+      border: 1px solid rgba(0,180,216,0.25);
+      color: var(--cyan);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 80px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 56px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-top: 20px;
+      margin-bottom: 28px;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color var(--dur) var(--ease);
+    }
+
+    .footer-col ul li a:hover { color: var(--cyan); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom span { color: var(--cyan); }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--grad-primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(0,180,216,0.3);
+      transition: all var(--dur) var(--ease);
+      opacity: 0;
+      transform: translateY(20px);
+      z-index: 900;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,180,216,0.4); }
+
+    /* ============================================================
+       PAGE LOADER
+    ============================================================ */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 24px;
+      transition: opacity 0.5s var(--ease);
+    }
+
+    #loader.hidden { opacity: 0; pointer-events: none; }
+
+    .loader-logo-svg {
+      width: 80px;
+      height: 80px;
+      animation: pulseLogo 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); opacity: 0.8; filter: drop-shadow(0 0 0 rgba(0, 180, 216, 0)); }
+      50% { transform: scale(1.06); opacity: 1; filter: drop-shadow(0 0 16px rgba(0, 180, 216, 0.4)); }
+    }
+
+    .loader-logo {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .loader-bar {
+      width: 160px;
+      height: 2px;
+      background: var(--bg-3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--grad-primary);
+      border-radius: 2px;
+      animation: loaderFill 1.5s ease-in-out forwards;
+    }
+
+    @keyframes loaderFill {
+      0% { width: 0%; }
+      60% { width: 70%; }
+      100% { width: 100%; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1100px) {
+      .hero-float-card { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: block; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .faq-cta-card { position: static; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-info-card { position: static; }
+      .process-timeline {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 32px;
+      }
+      .process-timeline::before {
+        display: none;
+      }
+      .process-step {
+        flex-direction: row;
+        text-align: left;
+        padding: 0;
+        gap: 24px;
+      }
+      .process-step-num { margin-bottom: 0; flex-shrink: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 80px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-stats { gap: 24px; }
+      .hero-stat-divider { display: none; }
+      .nav-logo-text { display: none; }
+      .btn { padding: 14px 24px; font-size: 0.85rem; }
+      .about-values { grid-template-columns: 1fr; }
+      .contact-form-card { padding: 24px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       PAGE LOADER
+  ============================================================ -->
+  <div id="loader">
+    <!-- Geometric Logo (Pulsing Anim) -->
+    <svg class="loader-logo-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="logo-grad-loader" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00B4D8"/>
+          <stop offset="100%" stop-color="#6366F1"/>
+        </linearGradient>
+      </defs>
+      <polygon points="20,50 45,25 75,25 100,50 75,75 45,75" stroke="url(#logo-grad-loader)" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="20" y1="50" x2="100" y2="50" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="45" y1="25" x2="45" y2="75" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="75" y1="25" x2="75" y2="75" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <polygon points="32,37 88,37 88,63 32,63" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="20" y1="50" x2="32" y2="37" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="20" y1="50" x2="32" y2="63" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="100" y1="50" x2="88" y2="37" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="100" y1="50" x2="88" y2="63" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="45" y1="25" x2="32" y2="37" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="75" y1="25" x2="88" y2="37" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="45" y1="75" x2="32" y2="63" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <line x1="75" y1="75" x2="88" y2="63" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+      <polygon points="60,37 88,50 60,63 32,50" stroke="url(#logo-grad-loader)" stroke-width="1.75" />
+      <line x1="60" y1="25" x2="60" y2="75" stroke="url(#logo-grad-loader)" stroke-width="1.25" />
+    </svg>
+    <div class="loader-logo">SGR WEB SOLUTIONS</div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo containing SVG geometric design -->
+        <a href="#hero" class="nav-logo">
+          <svg class="logo-svg-mark logo-glow" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logo-grad-nav" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00B4D8"/>
+                <stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+            <polygon points="20,50 45,25 75,25 100,50 75,75 45,75" stroke="url(#logo-grad-nav)" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="20" y1="50" x2="100" y2="50" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="45" y1="25" x2="45" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="75" y1="25" x2="75" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <polygon points="32,37 88,37 88,63 32,63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="20" y1="50" x2="32" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="20" y1="50" x2="32" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="100" y1="50" x2="88" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="100" y1="50" x2="88" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="45" y1="25" x2="32" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="75" y1="25" x2="88" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="45" y1="75" x2="32" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <line x1="75" y1="75" x2="88" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            <polygon points="60,37 88,50 60,63 32,50" stroke="url(#logo-grad-nav)" stroke-width="1.75" />
+            <line x1="60" y1="25" x2="60" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+          </svg>
+          <div class="nav-logo-text">
+            <span class="logo-title">SGR</span>
+            <span class="logo-sub">Web Solutions</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+          <a href="#contact" class="btn btn-primary" style="padding:10px 20px;font-size:0.85rem;border-radius:6px;">Get a Free Quote</a>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+    <a href="#process" onclick="closeMobile()">Process</a>
+    <a href="#faq" onclick="closeMobile()">FAQ</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <!-- Background elements -->
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Kashmir Mountain Silhouette SVG -->
+    <svg class="hero-mountains" viewBox="0 0 1440 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+      <path d="M0 260 L0 200 L60 180 L120 160 L200 120 L260 80 L320 110 L380 60 L440 90 L520 30 L600 70 L660 50 L720 15 L780 50 L840 30 L900 70 L960 40 L1020 80 L1080 50 L1140 90 L1200 110 L1260 75 L1320 120 L1380 160 L1440 140 L1440 260 Z" fill="url(#mountainGrad)"/>
+      <defs>
+        <linearGradient id="mountainGrad" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0%" stop-color="#00B4D8"/>
+          <stop offset="50%" stop-color="#6366F1"/>
+          <stop offset="100%" stop-color="#00B4D8"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="container">
+      <div class="hero-content reveal">
+        <!-- Badge -->
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Now Accepting New Clients in Kashmir
+        </div>
+
+        <!-- Headline -->
+        <h1 class="hero-title">
+          Professional Websites<br />
+          for Businesses in<br />
+          <span class="grad-text">Kashmir</span>
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="hero-subtitle">
+          Helping tour operators, hotels, restaurants, and local businesses in Srinagar grow online with modern, high-performance websites.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">
+            ✦ Get a Free Consultation
+          </a>
+          <a href="#services" class="btn btn-outline">
+            View Services →
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num grad-text">100%</span>
+            <span class="hero-stat-label">Mobile Responsive</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num grad-text">Local</span>
+            <span class="hero-stat-label">Srinagar-Based Team</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="hero-stat-num grad-text">Free</span>
+            <span class="hero-stat-label">Initial Consultation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating card (desktop) -->
+      <div class="hero-float-card reveal reveal-delay-3">
+        <div class="float-card-header">
+          <div class="float-card-avatar">⚙️</div>
+          <div class="float-card-info">
+            <p>Website Performance</p>
+            <span>Your new site</span>
+          </div>
+        </div>
+        <div class="float-card-label">
+          <span>Page Speed</span>
+          <span>92/100</span>
+        </div>
+        <div class="float-card-bar">
+          <div class="float-card-bar-fill" style="width:92%"></div>
+        </div>
+        <div class="float-card-label" style="margin-top:10px">
+          <span>Mobile Score</span>
+          <span>96/100</span>
+        </div>
+        <div class="float-card-bar">
+          <div class="float-card-bar-fill" style="animation-delay: 0.3s"></div>
+        </div>
+        <div class="float-card-metrics">
+          <div class="float-metric">
+            <div class="float-metric-val grad-text">&lt; 2s</div>
+            <div class="float-metric-key">Load Time</div>
+          </div>
+          <div class="float-metric">
+            <div class="float-metric-val grad-text">SSL</div>
+            <div class="float-metric-key">Secured</div>
+          </div>
+          <div class="float-metric">
+            <div class="float-metric-val grad-text">SEO</div>
+            <div class="float-metric-key">Optimized</div>
+          </div>
+          <div class="float-metric">
+            <div class="float-metric-val grad-text">24/7</div>
+            <div class="float-metric-key">Uptime</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT SECTION
+  ============================================================ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Visual - Replaced childish icon grid with a classy, layered device mockup stack -->
+        <div class="about-visual reveal">
+          <div class="about-visual-canvas">
+            
+            <!-- Desktop Layout Wireframe Container -->
+            <div class="mock-desktop">
+              <div class="mock-header">
+                <span class="mock-dot"></span>
+                <span class="mock-dot"></span>
+                <span class="mock-dot"></span>
+                <div class="mock-address-bar"></div>
+              </div>
+              <div class="mock-content">
+                <div class="mock-left">
+                  <div class="mock-title-line"></div>
+                  <div class="mock-text-line"></div>
+                  <div class="mock-text-line" style="width: 90%;"></div>
+                  <div class="mock-text-line" style="width: 40%;"></div>
+                  <div class="mock-btn-line"></div>
+                </div>
+                <div class="mock-right">
+                  <!-- Custom SVG Minimal Mountain Scenery -->
+                  <svg viewBox="0 0 100 60" class="mock-scenery" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M10 46 L30 18 L50 42 L72 12 L92 46" stroke="url(#sceneryGrad)" stroke-linejoin="round"/>
+                    <line x1="5" y1="46" x2="95" y2="46" stroke="url(#sceneryGrad)" stroke-width="1"/>
+                    <line x1="25" y1="50" x2="45" y2="50" stroke="url(#sceneryGrad)" stroke-width="1" opacity="0.4"/>
+                    <line x1="55" y1="50" x2="70" y2="50" stroke="url(#sceneryGrad)" stroke-width="1" opacity="0.4"/>
+                    <line x1="35" y1="54" x2="55" y2="54" stroke="url(#sceneryGrad)" stroke-width="1" opacity="0.4"/>
+                    <defs>
+                      <linearGradient id="sceneryGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00B4D8"/>
+                        <stop offset="100%" stop-color="#6366F1"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlapping Responsive Phone Mockup -->
+            <div class="mock-phone">
+              <div class="phone-notch"></div>
+              <div class="phone-hero"></div>
+              <div class="phone-body">
+                <div class="phone-card"></div>
+                <div class="phone-card" style="height: 28px;"></div>
+                <div class="phone-card" style="height: 28px; background: var(--grad-primary); border: none; opacity: 0.85;"></div>
+              </div>
+            </div>
+
+          </div>
+          <!-- Floating Pill -->
+          <div class="about-floating-pill">
+            📍 Based in Srinagar, Kashmir
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div class="reveal reveal-delay-2">
+          <span class="section-label">Who We Are</span>
+          <h2 class="section-title">
+            A Srinagar-Based Team<br />
+            Built to Help You <span class="grad-text">Grow</span>
+          </h2>
+          <p class="section-subtitle">
+            We are a passionate web development team from Srinagar, Kashmir. We understand the unique needs of local businesses — from Dal Lake shikara tours to Gulmarg ski resorts — and we build websites that help them reach customers worldwide.
+          </p>
+          <p style="font-size:0.92rem; color:var(--text-muted); margin-top:20px; line-height:1.8;">
+            Our mission is simple: make high-quality web presence accessible to every business in Kashmir. We combine modern design, clean code, and SEO best practices to deliver websites that are not just beautiful, but effective.
+          </p>
+
+          <div class="about-values">
+            <div class="about-value">
+              <div class="about-value-icon">🎯</div>
+              <div class="about-value-text">
+                <p>Results Focused</p>
+                <span>Websites that convert visitors</span>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">🤝</div>
+              <div class="about-value-text">
+                <p>Local Partnership</p>
+                <span>We're your neighbors</span>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">💡</div>
+              <div class="about-value-text">
+                <p>Modern Tech</p>
+                <span>Latest frameworks & tools</span>
+              </div>
+            </div>
+            <div class="about-value">
+              <div class="about-value-icon">📞</div>
+              <div class="about-value-text">
+                <p>Always Available</p>
+                <span>Local support you can call</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary" style="margin-top:40px;">Let's Talk About Your Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SERVICES SECTION
+  ============================================================ -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div class="reveal">
+          <span class="section-label">What We Build</span>
+          <h2 class="section-title">Services Designed for<br /><span class="grad-text">Kashmir Businesses</span></h2>
+        </div>
+        <p class="section-subtitle reveal reveal-delay-1" style="max-width:360px;">
+          From simple landing pages to full booking systems — we have a solution for every business.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card reveal">
+          <div class="service-icon">🏢</div>
+          <h3 class="service-title">Business Websites</h3>
+          <p class="service-desc">A professional multi-page website for your business — showcasing your products, services, team, and contact information in a polished, modern design.</p>
+          <div class="service-tags">
+            <span class="tag">Multi-page</span>
+            <span class="tag">Contact Form</span>
+            <span class="tag">CMS</span>
+          </div>
+        </div>
+
+        <!-- Card 2 — Featured -->
+        <div class="service-card featured reveal reveal-delay-1">
+          <div class="service-icon">🏨</div>
+          <h3 class="service-title">Hotel & Guest House Websites</h3>
+          <p class="service-desc">Showcase your rooms, amenities, and location beautifully. We build hotel websites with gallery sections, room listings, and inquiry forms to drive more direct bookings.</p>
+          <div class="service-tags">
+            <span class="tag">Room Gallery</span>
+            <span class="tag">Booking Form</span>
+            <span class="tag">WhatsApp CTA</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">✈️</div>
+          <h3 class="service-title">Tour & Travel Websites</h3>
+          <p class="service-desc">Attract more tourists with a stunning travel agency website. Showcase your tour packages, trek itineraries, and Kashmir experiences with a professional online presence.</p>
+          <div class="service-tags">
+            <span class="tag">Tour Packages</span>
+            <span class="tag">Itineraries</span>
+            <span class="tag">Reviews</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🚀</div>
+          <h3 class="service-title">Landing Pages</h3>
+          <p class="service-desc">High-converting single-page websites designed to generate leads or sell a specific product or service. Perfect for seasonal promotions or quick launches.</p>
+          <div class="service-tags">
+            <span class="tag">Lead Gen</span>
+            <span class="tag">Fast Launch</span>
+            <span class="tag">A/B Ready</span>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🛠️</div>
+          <h3 class="service-title">Website Maintenance</h3>
+          <p class="service-desc">Keep your website running smoothly with our ongoing maintenance packages. We handle updates, backups, security monitoring, and content changes so you can focus on your business.</p>
+          <div class="service-tags">
+            <span class="tag">Security</span>
+            <span class="tag">Backups</span>
+            <span class="tag">Updates</span>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🔍</div>
+          <h3 class="service-title">SEO Basics</h3>
+          <p class="service-desc">Help local customers find your business on Google. We set up on-page SEO, Google My Business optimization, meta tags, and structured data to improve your local search visibility.</p>
+          <div class="service-tags">
+            <span class="tag">On-Page SEO</span>
+            <span class="tag">Google Maps</span>
+            <span class="tag">Local Search</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WHY CHOOSE US SECTION
+  ============================================================ -->
+  <section class="section why" id="why">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:0;" class="reveal">
+        <span class="section-label">Why SGR</span>
+        <h2 class="section-title">Why Kashmir Businesses<br /><span class="grad-text">Choose Us</span></h2>
+        <p class="section-subtitle" style="margin:20px auto 0;">We built our service specifically for the Kashmir market — affordable, locally supported, and built for growth.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">💰</div>
+          <h4 class="why-title">Affordable Pricing</h4>
+          <p class="why-desc">Premium quality at prices designed for local businesses. No hidden fees, no bloated agency costs. We offer transparent, fair pricing for every budget.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon">🎨</div>
+          <h4 class="why-title">Modern Design</h4>
+          <p class="why-desc">Your website will look as polished as any international business. We use contemporary design principles to make your brand shine online.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon">📱</div>
+          <h4 class="why-title">Mobile Responsive</h4>
+          <p class="why-desc">Over 70% of your customers browse on mobile. Every site we build is fully optimized for smartphones, tablets, and all screen sizes.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon">⚡</div>
+          <h4 class="why-title">Fast Performance</h4>
+          <p class="why-desc">Slow websites lose customers. We optimize every site for speed — fast loading times mean better user experience and higher search rankings.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon">📍</div>
+          <h4 class="why-title">Local Support</h4>
+          <p class="why-desc">We're right here in Srinagar. You can call us, visit us, or meet us for a cup of kahwa. No time zones, no language barriers, no corporate runaround.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon">💬</div>
+          <h4 class="why-title">Easy Communication</h4>
+          <p class="why-desc">We communicate in plain language, not tech jargon. Updates via WhatsApp, calls, or in-person — whatever works best for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PORTFOLIO SECTION
+  ============================================================ -->
+  <section class="section" id="portfolio">
+    <div class="container">
+      <div class="portfolio-header reveal">
+        <div class="coming-soon-banner">
+          ⏳ Projects in Progress — More Coming Soon
+        </div>
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Concept Demos &<br /><span class="grad-text">Coming Projects</span></h2>
+        <p class="section-subtitle">
+          We're a new team actively building our portfolio. Below are concept demos that showcase the quality and style of websites we create. Your business could be our first featured project.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Card 1 -->
+        <div class="portfolio-card reveal">
+          <div class="portfolio-preview preview-travel">
+            <div class="preview-emoji">🏔️</div>
+            <div class="preview-ui">
+              <div class="preview-topbar">
+                <div class="preview-dot"></div><div class="preview-dot"></div><div class="preview-dot"></div>
+              </div>
+              <div class="preview-hero-block">
+                <div class="preview-line" style="width:70%; margin-bottom:4px;"></div>
+                <div class="preview-line" style="width:50%;"></div>
+                <div class="preview-btn-mock"></div>
+              </div>
+              <div class="preview-cards-row">
+                <div class="preview-mini-card"></div>
+                <div class="preview-mini-card"></div>
+                <div class="preview-mini-card"></div>
+              </div>
+            </div>
+            <div class="portfolio-label">Concept Project</div>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Travel Agency Demo</h3>
+            <p class="portfolio-desc">A full-featured travel agency website with tour packages, Kashmir trek itineraries, photo galleries, and inquiry forms.</p>
+            <div class="portfolio-tech">
+              <span class="tag">Tour Packages</span>
+              <span class="tag">Gallery</span>
+              <span class="tag">Booking Form</span>
+              <span class="tag">SEO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="portfolio-card reveal reveal-delay-1">
+          <div class="portfolio-preview preview-hotel">
+            <div class="preview-emoji">🏨</div>
+            <div class="preview-ui">
+              <div class="preview-topbar">
+                <div class="preview-dot"></div><div class="preview-dot"></div><div class="preview-dot"></div>
+              </div>
+              <div class="preview-hero-block">
+                <div class="preview-line" style="width:60%; margin-bottom:4px;"></div>
+                <div class="preview-line" style="width:80%;"></div>
+                <div class="preview-btn-mock" style="background:linear-gradient(90deg,rgba(99,102,241,0.7),rgba(0,180,216,0.7))"></div>
+              </div>
+              <div class="preview-cards-row">
+                <div class="preview-mini-card"></div>
+                <div class="preview-mini-card"></div>
+              </div>
+            </div>
+            <div class="portfolio-label">Concept Project</div>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Hotel Booking Demo</h3>
+            <p class="portfolio-desc">A premium hotel website featuring room showcases, amenity highlights, location maps, and a streamlined inquiry and booking system.</p>
+            <div class="portfolio-tech">
+              <span class="tag">Room Gallery</span>
+              <span class="tag">Availability</span>
+              <span class="tag">WhatsApp</span>
+              <span class="tag">Maps</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="portfolio-card reveal reveal-delay-2">
+          <div class="portfolio-preview preview-business">
+            <div class="preview-emoji">🛍️</div>
+            <div class="preview-ui">
+              <div class="preview-topbar">
+                <div class="preview-dot"></div><div class="preview-dot"></div><div class="preview-dot"></div>
+              </div>
+              <div class="preview-hero-block">
+                <div class="preview-line" style="width:80%; margin-bottom:4px;"></div>
+                <div class="preview-line" style="width:55%;"></div>
+                <div class="preview-btn-mock" style="background:linear-gradient(90deg,rgba(0,180,216,0.7),rgba(99,102,241,0.4))"></div>
+              </div>
+              <div class="preview-cards-row">
+                <div class="preview-mini-card"></div>
+                <div class="preview-mini-card"></div>
+                <div class="preview-mini-card"></div>
+              </div>
+            </div>
+            <div class="portfolio-label">Concept Project</div>
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Business Landing Page Demo</h3>
+            <p class="portfolio-desc">A clean, conversion-optimized landing page for a local business — featuring services, a clear value proposition, and lead capture forms.</p>
+            <div class="portfolio-tech">
+              <span class="tag">Lead Gen</span>
+              <span class="tag">Fast Load</span>
+              <span class="tag">Responsive</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align:center; margin-top:56px;" class="reveal">
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">Want to be one of our first featured clients?</p>
+        <a href="#contact" class="btn btn-primary">Get a Free Consultation ✦</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS SECTION
+  ============================================================ -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="process-header reveal">
+        <span class="section-label">How We Work</span>
+        <h2 class="section-title">From Idea to Launch in<br /><span class="grad-text">5 Clear Steps</span></h2>
+        <p class="section-subtitle">We keep our process transparent and collaborative — no surprises, just results.</p>
+      </div>
+
+      <div class="process-timeline">
+        <div class="process-step reveal">
+          <div class="process-step-num">
+            <div class="process-step-icon">💬</div>
+            <span class="process-step-label">Step 1</span>
+          </div>
+          <div>
+            <h4 class="process-step-title">Discussion</h4>
+            <p class="process-step-desc">We start with a free consultation to understand your business, goals, target audience, and what you need from your website.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-1">
+          <div class="process-step-num">
+            <div class="process-step-icon">📋</div>
+            <span class="process-step-label">Step 2</span>
+          </div>
+          <div>
+            <h4 class="process-step-title">Planning</h4>
+            <p class="process-step-desc">We create a clear project plan — sitemap, feature list, timeline, and pricing — so you know exactly what to expect.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-2">
+          <div class="process-step-num">
+            <div class="process-step-icon">🎨</div>
+            <span class="process-step-label">Step 3</span>
+          </div>
+          <div>
+            <h4 class="process-step-title">Design</h4>
+            <p class="process-step-desc">We design your website with your brand identity in mind — colors, typography, layouts — and get your approval before writing a single line of code.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-3">
+          <div class="process-step-num">
+            <div class="process-step-icon">⚙️</div>
+            <span class="process-step-label">Step 4</span>
+          </div>
+          <div>
+            <h4 class="process-step-title">Development</h4>
+            <p class="process-step-desc">We build your site with clean, fast, and maintainable code. You can review progress at every stage and suggest changes before final delivery.</p>
+          </div>
+        </div>
+
+        <div class="process-step reveal reveal-delay-4">
+          <div class="process-step-num">
+            <div class="process-step-icon">🚀</div>
+            <span class="process-step-label">Step 5</span>
+          </div>
+          <div>
+            <h4 class="process-step-title">Launch</h4>
+            <p class="process-step-desc">We deploy your site, set up your domain, configure security certificates, and make sure everything is running perfectly before handover.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ SECTION
+  ============================================================ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:60px;">
+        <span class="section-label">Common Questions</span>
+        <h2 class="section-title">Frequently Asked<br /><span class="grad-text">Questions</span></h2>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-list">
+          <!-- FAQ Items -->
+          <div class="faq-item reveal">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              How much does a website cost?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Website pricing depends on the type and complexity of the project. A simple landing page starts at an affordable rate, while a full hotel or travel agency website with multiple pages and features will be priced accordingly. We offer transparent, upfront pricing with no hidden fees. Contact us for a free, no-obligation quote tailored to your specific needs.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-1">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              How long does it take to build a website?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                A simple landing page can be ready in 3–5 business days. A standard business or hotel website typically takes 1–2 weeks. More complex projects with custom features, booking systems, or large galleries may take 3–4 weeks. We always give you a clear timeline upfront and keep you updated throughout the process.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-2">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Will my website work on mobile phones?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Absolutely. Every website we build is fully mobile responsive by default. We design and test across smartphones, tablets, and desktops to ensure your site looks and functions perfectly on all devices. With most tourists and customers browsing on mobile, this is a standard feature for all our projects.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-1">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Do you help with domain and hosting?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. We guide you through the entire process of registering a domain name and setting up hosting. We can recommend reliable hosting providers, help you register your domain, and handle all the technical configuration — so you don't have to worry about any of it.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-2">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Can I update the website content myself?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes, if you need to update content regularly, we can build your site with an easy-to-use Content Management System (CMS). Alternatively, you can contact us for content updates — minor changes are often handled free of charge, and we offer affordable maintenance packages for ongoing support.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-3">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Do you work with businesses outside Srinagar?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. While we are based in Srinagar and primarily serve businesses across Kashmir — including Gulmarg, Pahalgam, Sonamarg, and other destinations — we can work with businesses anywhere in Jammu & Kashmir and beyond. We handle everything remotely via calls, WhatsApp, and email.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal reveal-delay-2">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              Will my website show up on Google?
+              <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Every website we build includes basic on-page SEO — proper meta tags, headings, image alt text, and structured data — to help search engines understand and index your site. We also set up Google Search Console and offer Google My Business optimization as part of our SEO Basics service for better local search visibility.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side CTA -->
+        <div class="reveal reveal-delay-2">
+          <div class="faq-cta-card">
+            <h3>Ready to get your business online?</h3>
+            <p>We offer a free, no-obligation consultation. Tell us about your business and let us propose the best solution for you.</p>
+            <a href="#contact" class="btn-white">Book Free Consultation →</a>
+            <div style="margin-top:32px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.2);">
+              <p style="opacity:0.7; font-size:0.8rem; margin-bottom:12px; color:white;">Or reach us directly on</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="tel:+91XXXXXXXXXX" style="display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:rgba(255,255,255,0.15); color:white; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.25);">📞 Call Us</a>
+                <a href="https://wa.me/91XXXXXXXXXX" style="display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px; background:rgba(255,255,255,0.15); color:white; font-size:0.82rem; font-weight:600; border:1px solid rgba(255,255,255,0.25);">💬 WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:60px;" class="reveal">
+        <span class="section-label">Let's Work Together</span>
+        <h2 class="section-title">Start Your Project<br /><span class="grad-text">Today</span></h2>
+        <p class="section-subtitle" style="margin:20px auto 0;">Fill out the form below and we'll get back to you within 24 hours with a free consultation and quote.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="contact-info-card reveal">
+          <h3 style="font-family:var(--font-display); font-size:1.25rem; font-weight:700; margin-bottom:28px; color:var(--text-primary);">Contact Information</h3>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">📍</div>
+            <div class="contact-method-text">
+              <p>Location</p>
+              <a href="#">Srinagar, Kashmir, J&K — India</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">📧</div>
+            <div class="contact-method-text">
+              <p>Email</p>
+              <a href="mailto:shakirshah7733@gmail.com">hello@sgrwebsolutions.com</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">📞</div>
+            <div class="contact-method-text">
+              <p>Phone / WhatsApp</p>
+              <a href="tel:+917780984278">+91 7780984278</a>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon">⏰</div>
+            <div class="contact-method-text">
+              <p>Working Hours</p>
+              <a href="#">Mon – Sat, 9 AM – 7 PM IST</a>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <p style="font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:12px;">Follow Us</p>
+            <div class="social-links">
+              <a href="#https://wa.me/917780984278" class="social-link" aria-label="WhatsApp">💬</a>
+            </div>
+          </div>
+
+          <div style="margin-top:28px; padding:24px; border-radius:12px; background:var(--surface); border:1px solid var(--border);">
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.75;">
+              <strong style="color:var(--cyan);">Free Consultation Included</strong><br/>
+              Every project starts with a free discussion. No commitment required — just a friendly conversation about your business goals.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-card reveal reveal-delay-2">
+          <h3 style="font-family:var(--font-display); font-size:1.35rem; font-weight:700; margin-bottom:8px; color:var(--text-primary);">Tell Us About Your Project</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:32px;">We typically respond within a few hours.</p>
+
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Your Name *</label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="e.g. Mushtaq Ahmad" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="business">Business Name</label>
+                <input class="form-input" type="text" id="business" name="business" placeholder="e.g. Kashmir Trek Tours" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone / WhatsApp *</label>
+                <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 7780984278" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="shakirshah7733@gmail.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="service">Service Interested In</label>
+              <select class="form-select form-input" id="service" name="service">
+                <option value="">Select a service…</option>
+                <option value="business">Business Website</option>
+                <option value="hotel">Hotel / Guest House Website</option>
+                <option value="travel">Tour & Travel Website</option>
+                <option value="landing">Landing Page</option>
+                <option value="maintenance">Website Maintenance</option>
+                <option value="seo">SEO Basics</option>
+                <option value="other">Not sure yet</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="details">Project Details</label>
+              <textarea class="form-textarea" id="details" name="details" placeholder="Tell us about your business, what you need, any specific features, budget range, or questions you have…"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:18px;">
+              Send Message ✦
+            </button>
+
+            <div class="form-success" id="formSuccess">
+              ✅ Thank you! We've received your message and will contact you shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand with SVG geometric logo -->
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">
+            <svg class="logo-svg-mark logo-glow" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="20,50 45,25 75,25 100,50 75,75 45,75" stroke="url(#logo-grad-nav)" stroke-width="2.5" stroke-linejoin="round"/>
+              <line x1="20" y1="50" x2="100" y2="50" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="45" y1="25" x2="45" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="75" y1="25" x2="75" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <polygon points="32,37 88,37 88,63 32,63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="20" y1="50" x2="32" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="20" y1="50" x2="32" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="100" y1="50" x2="88" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="100" y1="50" x2="88" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="45" y1="25" x2="32" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="75" y1="25" x2="88" y2="37" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="45" y1="75" x2="32" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <line x1="75" y1="75" x2="88" y2="63" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+              <polygon points="60,37 88,50 60,63 32,50" stroke="url(#logo-grad-nav)" stroke-width="1.75" />
+              <line x1="60" y1="25" x2="60" y2="75" stroke="url(#logo-grad-nav)" stroke-width="1.25" />
+            </svg>
+            <div class="nav-logo-text">
+              <span class="logo-title" style="font-size:1.1rem;">SGR</span>
+              <span class="logo-sub" style="font-size:0.6rem; letter-spacing:0.18em;">Web Solutions</span>
+            </div>
+          </a>
+          <p>A Srinagar-based web development team helping local businesses in Kashmir establish a professional online presence through modern, affordable websites.</p>
+          <div class="social-links">
+            <a href="https://wa.me/917780984278" class="social-link" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Services</h4>
+          <ul>
+            <li><a href="#services">Business Websites</a></li>
+            <li><a href="#services">Hotel Websites</a></li>
+            <li><a href="#services">Tour & Travel Sites</a></li>
+            <li><a href="#services">Landing Pages</a></li>
+            <li><a href="#services">Website Maintenance</a></li>
+            <li><a href="#services">SEO Basics</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#process">Our Process</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <ul>
+            <li style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">📍 Srinagar, Kashmir, J&K</li>
+            <li style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">✉️ sgrwebsolutions@.com</li>
+            <li style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">📞 +91 7780984278</li>
+            <li style="font-size:0.88rem; color:var(--text-muted);">⏰ Mon–Sat, 9 AM–7 PM</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2025 SGR Web Solutions. All rights reserved. Made with <span>♥</span> in Kashmir.</p>
+        <p style="font-size:0.75rem;">
+          <a href="#" style="color:var(--text-muted); margin-right:16px; transition:color 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">Privacy Policy</a>
+          <a href="#" style="color:var(--text-muted); transition:color 0.2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-muted)'">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ─── Page Loader ─── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('hidden');
+        setTimeout(() => loader.style.display = 'none', 500);
+      }, 1600);
+    });
+
+    /* ─── Navbar scroll effect ─── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+
+      // Scroll-top visibility
+      const scrollBtn = document.getElementById('scrollTop');
+      if (window.scrollY > 500) scrollBtn.classList.add('visible');
+      else scrollBtn.classList.remove('visible');
+    }, { passive: true });
+
+    /* ─── Theme toggle ─── */
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    let dark = true;
+
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      html.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeBtn.textContent = dark ? '🌙' : '☀️';
+    });
+
+    /* ─── Mobile nav ─── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }
+
+    // Close on outside click
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) closeMobile();
+    });
+
+    /* ─── Scroll Reveal ─── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ─── FAQ Accordion ─── */
+    function toggleFaq(questionEl) {
+      const item = questionEl.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+      // Open clicked one if it was closed
+      if (!isOpen) item.classList.add('open');
+    }
+
+    /* ─── Contact Form ─── */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      // Simulate form submission
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'block';
+        btn.textContent = '✅ Message Sent!';
+        e.target.reset();
+        setTimeout(() => {
+          btn.textContent = 'Send Message ✦';
+          btn.disabled = false;
+          document.getElementById('formSuccess').style.display = 'none';
+        }, 5000);
+      }, 1200);
+    }
+
+    /* ─── Smooth scroll for anchor links ─── */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
